@@ -7,6 +7,15 @@
 output/
 tmp/
 temp/
+video/out/
+video/.remotion/
+
+# Node.js
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
 # Python
 __pycache__/
