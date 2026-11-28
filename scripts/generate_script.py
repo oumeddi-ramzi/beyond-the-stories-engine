@@ -154,10 +154,21 @@ def main() -> int:
             raise PipelineError("Safety stop: publish_mode must remain MANUAL_REVIEW.")
         if pipeline.get("safety", {}).get("auto_publish") is not False:
             raise PipelineError("Safety stop: auto_publish must be false.")
-        if pipeline.get("safety", {}).get("depict_prophets") is not False:
-            raise PipelineError("Safety stop: prophet depiction must remain disabled.")
-        if pipeline.get("safety", {}).get("invented_prophetic_dialogue") is not False:
-            raise PipelineError("Safety stop: invented prophetic dialogue must remain disabled.")
+        required_safety = (
+            "defensive_educational_framing",
+            "no_actionable_unauthorized_intrusion",
+            "no_malware_deployment_instructions",
+            "no_credential_theft_instructions",
+            "no_evasion_or_persistence_guidance",
+            "protect_personal_and_confidential_data",
+        )
+        safety = pipeline.get("safety", {})
+        disabled = [key for key in required_safety if safety.get(key) is not True]
+        if disabled:
+            raise PipelineError(
+                "Safety stop: required cybersecurity safeguards must be enabled: "
+                + ", ".join(disabled)
+            )
 
         story = channel.get("first_story", {})
         story_id = args.story_id or story.get("id")
