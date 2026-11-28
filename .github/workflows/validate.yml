@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate channel configuration
+    name: Validate configuration and provider safety
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,3 +23,5 @@ jobs:
           python-version: "3.x"
       - name: Validate channel configuration
         run: python scripts/check_config.py
+      - name: Test provider safety guards (no network)
+        run: python -m unittest discover -s tests -v
