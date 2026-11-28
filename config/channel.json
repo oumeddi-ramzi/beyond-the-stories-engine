@@ -1,6 +1,14 @@
 {
   "channel_name": "Beyond The Stories",
   "tagline": "Every Story Holds a Lesson.",
+  "channel_topic": "Technology & Cybersecurity",
+  "content_pillars": [
+    "Cybersecurity incidents and digital investigations",
+    "How technology and digital systems work",
+    "Cyber threats explained from a defensive perspective",
+    "Privacy, digital safety, and practical protection",
+    "The history and future of technology"
+  ],
   "language": "English",
   "video_style": "Cinematic Documentary",
   "narrator": {
@@ -8,17 +16,21 @@
     "language": "English"
   },
   "publish_mode": "MANUAL_REVIEW",
-  "content_policy": {
-    "primary_sources": ["Quran"],
-    "verify_hadith_authenticity": true,
-    "distinguish_quran_tafsir_and_reports": true,
-    "invented_prophetic_dialogue": false,
-    "depict_prophets": false
+  "editorial_policy": {
+    "prioritize_primary_sources": true,
+    "verify_technical_claims": true,
+    "distinguish_confirmed_facts_from_allegations": true,
+    "include_publication_dates_for_incident_reporting": true,
+    "explain_security_topics_for_education_and_defense": true,
+    "do_not_publish_unverified_breach_claims": true,
+    "do_not_expose_personal_or_confidential_data": true,
+    "do_not_provide_actionable_unauthorized_intrusion_guidance": true,
+    "do_not_provide_malware_deployment_or_credential_theft_instructions": true
   },
   "first_story": {
-    "id": "YUSUF-001",
-    "title": "The Story of Prophet Yusuf (AS)",
-    "working_title": "From the Dream to the Palace",
-    "primary_reference": "Quran, Surah Yusuf (12:4-101)"
+    "id": "TECH-001",
+    "title": "First Technology & Cybersecurity Documentary",
+    "working_title": "Topic to be selected",
+    "primary_reference": "To be selected after choosing the first episode topic"
   }
 }
