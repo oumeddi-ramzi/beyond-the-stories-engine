@@ -35,8 +35,8 @@ def main() -> int:
         if missing:
             raise ValueError("Missing required channel keys: " + ", ".join(missing))
 
-        if config["channel_topic"] != "Technology & Cybersecurity":
-            raise ValueError("Channel topic must remain Technology & Cybersecurity.")
+        if config["channel_topic"] != "Technology, Cybersecurity & Consumer Electronics":
+            raise ValueError("Channel topic must remain Technology, Cybersecurity & Consumer Electronics.")
         if config["publish_mode"] != "MANUAL_REVIEW":
             raise ValueError("Publishing must remain MANUAL_REVIEW.")
         if pipeline.get("publish_mode") != "MANUAL_REVIEW":
