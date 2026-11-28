@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the technology and cybersecurity channel configuration."""
+"""Validate channel, pipeline, and provider configuration."""
 
 import json
 import sys
@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "channel.json"
 PIPELINE_PATH = ROOT / "config" / "pipeline.json"
+PROVIDERS_PATH = ROOT / "config" / "providers.json"
 
 
 def load_json(path: Path) -> dict:
@@ -27,6 +28,8 @@ def main() -> int:
     try:
         config = load_json(CONFIG_PATH)
         pipeline = load_json(PIPELINE_PATH)
+        providers = load_json(PROVIDERS_PATH)
+
         required = (
             "channel_name", "channel_topic", "language",
             "video_style", "publish_mode", "editorial_policy"
@@ -43,6 +46,31 @@ def main() -> int:
             raise ValueError("Pipeline publishing must remain MANUAL_REVIEW.")
         if pipeline.get("safety", {}).get("auto_publish") is not False:
             raise ValueError("Automatic publishing must remain disabled.")
+
+        execution_safety = pipeline.get("execution_safety", {})
+        if execution_safety.get("api_calls_enabled") is not False:
+            raise ValueError("Provider API calls must remain disabled.")
+        if execution_safety.get("require_explicit_user_approval_before_api_calls") is not True:
+            raise ValueError("Explicit user approval is required before provider API calls.")
+        if providers.get("api_calls_enabled") is not False:
+            raise ValueError("Provider configuration must keep API calls disabled.")
+        if providers.get("require_explicit_user_approval_before_api_calls") is not True:
+            raise ValueError("Provider configuration must require explicit user approval.")
+
+        selected = providers.get("providers", {})
+        expected = {
+            "animation": "Remotion",
+            "narration": "ElevenLabs",
+            "captions": "AssemblyAI",
+        }
+        for stage, provider_name in expected.items():
+            entry = selected.get(stage, {})
+            if entry.get("name") != provider_name or entry.get("selected") is not True:
+                raise ValueError(f"{provider_name} must remain the selected {stage} provider.")
+            if entry.get("enabled") is not False:
+                raise ValueError(f"{provider_name} must remain disabled until explicitly authorized.")
+            if entry.get("api_calls_enabled", False) is not False:
+                raise ValueError(f"{provider_name} API calls must remain disabled.")
 
         policy = config["editorial_policy"]
         required_policy = (
@@ -61,6 +89,8 @@ def main() -> int:
         print("Configuration is valid.")
         print(f"Channel: {config['channel_name']}")
         print(f"Topic: {config['channel_topic']}")
+        print("Providers: Remotion / ElevenLabs / AssemblyAI (selected, disabled)")
+        print("API calls: disabled; explicit user approval required")
         print(f"Publishing: {config['publish_mode']}")
         return 0
     except ValueError as error:
