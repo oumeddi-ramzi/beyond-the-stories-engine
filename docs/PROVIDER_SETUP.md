@@ -5,8 +5,8 @@
 | Stage | Provider | Budget approach | Current state |
 |---|---|---|---|
 | 2D animation | Remotion | Framework; rendering infrastructure may cost money | Starter project scaffolded; dependencies not installed |
-| Narration | ElevenLabs | Free-first evaluation | Selected, not connected |
-| Captions | AssemblyAI | Free-first evaluation | Selected, not connected |
+| Narration | ElevenLabs | Free-first evaluation | Local adapter boundary added; not connected |
+| Captions | AssemblyAI | Free-first evaluation | Local adapter boundary added; not connected |
 
 ## Safety state
 
@@ -18,6 +18,20 @@ This repository is currently in **configuration-only mode**.
 - Provider stages remain disabled until the user explicitly approves activation.
 - Manual review remains mandatory.
 - Automatic publishing remains disabled.
+
+## Adapter safety
+
+The files `integrations/elevenlabs_adapter.py` and
+`integrations/assemblyai_adapter.py` currently perform local approval checks
+only. They do not import an HTTP client, upload audio, synthesize speech, or
+contact either provider.
+
+`integrations/provider_guard.py` fails closed unless all three conditions
+are met: configuration mode is explicitly changed to API-enabled, the global
+API switch is enabled, and the operator supplies
+`ALLOW_PROVIDER_API_CALLS=YES` for an explicitly approved run. Passing this
+guard is not itself an API call; future request code must be separately
+implemented and reviewed.
 
 ## Secrets (names only)
 
@@ -51,8 +65,8 @@ rendered, and no cloud worker has been provisioned.
 
 1. Install and validate the Remotion workspace without invoking provider APIs.
 2. Improve reusable 2D scene components and caption layout.
-3. Add disabled-by-default ElevenLabs and AssemblyAI client adapters.
-4. Add explicit approval gates before any paid or free-tier API request.
+3. Implement provider request clients only after explicit approval.
+4. Add approval gates immediately before every provider request.
 5. Test local rendering with synthetic, original assets.
 6. Configure cloud rendering only after cost and runtime limits are approved.
 7. Enable narration and transcription separately, one provider at a time.
@@ -60,6 +74,6 @@ rendered, and no cloud worker has been provisioned.
 
 ## Current status
 
-The provider selections and Remotion scaffold are committed. They do not
-connect accounts, validate credentials, call provider APIs, or start billable
-jobs.
+The provider selections, Remotion scaffold, and disabled local adapter
+boundaries are committed. No provider accounts are connected, no API keys
+are read, no network calls are made, and no billable jobs are started.
