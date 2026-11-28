@@ -28,8 +28,8 @@ See [Provider Integration Setup](docs/PROVIDER_SETUP.md).
 | Stage | Selected provider | Current state |
 |---|---|---|
 | 2D animation | Remotion | Project scaffold committed; dependencies not installed |
-| Narration | ElevenLabs | Selected; not connected |
-| Captions | AssemblyAI | Selected; not connected |
+| Narration | ElevenLabs | Disabled adapter boundary added; not connected |
+| Captions | AssemblyAI | Disabled adapter boundary added; not connected |
 
 The budget strategy is **free-first**. Free tiers, trials, commercial rights,
 usage limits, and data handling must be checked before use. Free-tier output
@@ -40,6 +40,8 @@ must not be assumed to be commercially licensed.
 - Provider configuration is stored in `config/providers.json`.
 - All provider stages are disabled by default.
 - API calls are explicitly disabled; no provider requests should be made.
+- The adapter guard fails closed unless configuration and an explicit
+  per-run approval are both present.
 - Explicit user approval is required before any API call or consumption of
   free-tier credits.
 - Never commit API keys, passwords, OAuth tokens, or `.env` files.
@@ -96,9 +98,9 @@ Research → Script → Scene breakdown → 2D animation/visuals → Narration �
 Captions → Assembly → Human review.
 
 The Remotion starter composition is in `video/`. Its dependencies have not
-been installed and no render has been run. ElevenLabs and AssemblyAI remain
-unconnected. Provider selections are recorded, but integrations remain
-disabled until separately authorized and configured.
+been installed and no render has run. ElevenLabs and AssemblyAI adapters
+currently expose local approval checks only; no HTTP client, upload, or API
+request is implemented.
 
 ## Validate locally
 
@@ -106,13 +108,11 @@ Requires Python 3:
 
 ```bash
 python scripts/check_config.py
+python -m unittest discover -s tests -v
 ```
 
-For the Remotion workspace, see `video/package.json`. Dependency installation
-and rendering have not yet been performed.
-
-The GitHub Actions workflow runs configuration validation on pushes and pull
-requests.
+The GitHub Actions workflow runs both configuration validation and provider
+safety tests on pushes and pull requests.
 
 ## Secrets and publishing
 
