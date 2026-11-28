@@ -1,6 +1,7 @@
 import React from "react";
 import {interpolate, useCurrentFrame} from "remotion";
 import {AnimatedCaptions} from "../components/AnimatedCaptions";
+import {parseSubtitlesToCues} from "../utils/parseSubtitles";
 import {DiagramNode, FlowArrow, SectionLabel} from "../components/MotionComponents";
 
 const colors = {
@@ -75,33 +76,17 @@ export const TechExplainer: React.FC = () => {
       <AnimatedCaptions
         bottom={92}
         fontSize={31}
-        cues={[
-          {
-            startFrame: 95,
-            endFrame: 170,
-            words: [
-              {text: "Your", startFrame: 95, endFrame: 105},
-              {text: "device", startFrame: 106, endFrame: 118, emphasis: true},
-              {text: "breaks", startFrame: 119, endFrame: 133},
-              {text: "data", startFrame: 134, endFrame: 146, emphasis: true},
-              {text: "into", startFrame: 147, endFrame: 155},
-              {text: "packets.", startFrame: 156, endFrame: 170},
-            ],
-          },
-          {
-            startFrame: 180,
-            endFrame: 260,
-            words: [
-              {text: "A", startFrame: 180, endFrame: 186},
-              {text: "router", startFrame: 187, endFrame: 205, emphasis: true},
-              {text: "forwards", startFrame: 206, endFrame: 228},
-              {text: "them", startFrame: 229, endFrame: 242},
-              {text: "toward", startFrame: 243, endFrame: 250},
-              {text: "the", startFrame: 251, endFrame: 254},
-              {text: "server.", startFrame: 255, endFrame: 260},
-            ],
-          },
-        ]}
+        cues={parseSubtitlesToCues(
+          `WEBVTT
+
+00:00:03.166 --> 00:00:05.666
+Your device breaks data into packets.
+
+00:00:06.000 --> 00:00:08.666
+A router forwards them toward the server.`,
+          30,
+          "vtt",
+        )}
       />
     </div>
   );
