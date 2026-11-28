@@ -16,13 +16,18 @@
     "Short-form Tech Facts"
   ],
   "visual_identity": {
-    "style": "Modern Cinematic Tech",
+    "style": "2D Motion Graphics — Modern Cinematic Tech",
     "animation": [
-      "2D motion graphics",
-      "3D product and hardware visualization",
-      "Animated diagrams and process flows",
+      "2D animated shapes, lines, arrows, icons, and geometric compositions",
+      "Animated technical diagrams, timelines, charts, and process flows",
+      "Kinetic typography for technical terms and key phrases",
+      "Layered 2D illustrations of devices and hardware components",
       "UI demonstrations using fictional or authorized interfaces",
-      "Kinetic typography"
+      "Real product photography and footage for reviews when properly sourced and licensed"
+    ],
+    "avoid_by_default": [
+      "3D animation and 3D product visualization",
+      "Unverified or fabricated product footage"
     ],
     "captions": {
       "enabled": true,
@@ -34,7 +39,7 @@
     "aspect_ratios": ["16:9", "9:16"]
   },
   "language": "English",
-  "video_style": "Cinematic Documentary with Motion Graphics",
+  "video_style": "Cinematic 2D Motion Graphics with Documentary Narration",
   "narrator": {
     "voice_description": "Deep male English narrator",
     "language": "English"
