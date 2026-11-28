@@ -12,8 +12,11 @@ cybersecurity, animated explainers, and consumer electronics reviews.
 - **Formats:** Animated Explainers, Cinematic Documentaries,
   Cybersecurity Breakdowns, Consumer Electronics Reviews, Short-form Tech Facts
 - **Narration:** Deep male English narrator
-- **Visuals:** Motion graphics, animated diagrams, 3D product visualization,
-  cinematic footage, and kinetic typography
+- **Visual style:** 2D Motion Graphics
+- **Visual language:** Animated shapes, arrows, diagrams, charts, process
+  flows, layered 2D device illustrations, and kinetic typography
+- **Product reviews:** Real product photography/footage when verified and
+  properly sourced; no fabricated product shots or test results
 - **Captions:** Synchronized English captions, highlighted technical terms,
   and subtitle-file delivery
 - **Publishing:** Manual review only
@@ -25,6 +28,17 @@ cybersecurity, animated explainers, and consumer electronics reviews.
 3. Research-based reviews of phones, computers, components, displays,
    accessories, and other consumer electronics.
 4. Technology documentaries about products, companies, inventions, and events.
+
+## Visual production principles
+
+- Prefer clear 2D diagrams and motion graphics over decorative effects.
+- Build technical explanations progressively, one concept at a time.
+- Use arrows, labels, timelines, charts, and process flows to make relationships
+  and sequences understandable.
+- Use kinetic typography to emphasize important terms.
+- Avoid 3D animation by default.
+- Use real product visuals only when the exact model is verified and the
+  footage or image is authorized or properly licensed.
 
 ## Product review integrity
 
@@ -51,7 +65,7 @@ cybersecurity, animated explainers, and consumer electronics reviews.
 
 ## Production pipeline
 
-Research → Script → Scene breakdown → Animation/visuals → Narration →
+Research → Script → Scene breakdown → 2D animation/visuals → Narration →
 Captions → Assembly → Human review.
 
 Animation, narration, captions, and video assembly are configured as planned
