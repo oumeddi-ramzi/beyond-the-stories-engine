@@ -1,6 +1,6 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  " version": 5,
+  "version": 5,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
