@@ -1,15 +1,18 @@
 {
-  "story_id": "YUSUF-001",
+  "story_id": "TECH-001",
   "approval_status": "PENDING_REVIEW",
-  "editor_notes": "Replace this example with source excerpts and references checked by a human editor. Do not mark APPROVED until every source is reviewed.",
+  "editor_notes": "Add source excerpts and references checked by a human editor. Distinguish primary documents, official advisories, vendor reports, research, and journalism. Do not mark APPROVED until every source is reviewed.",
   "sources": [
     {
-      "id": "QURAN-12-04",
-      "type": "Quran",
-      "reference": "Surah Yusuf 12:4",
-      "content": "Paste the verified translation excerpt here, including the translation edition and translator.",
+      "id": "SOURCE-001",
+      "type": "Official advisory / primary report / research / journalism",
+      "organization": "Publishing organization",
+      "title": "Exact source title",
+      "reference": "Canonical URL or document identifier",
+      "publication_date": "YYYY-MM-DD",
+      "content": "A concise excerpt or factual notes needed for this episode. Do not paste secrets, personal data, or confidential information.",
       "verification_status": "PENDING_REVIEW",
-      "notes": "Record translation edition, translator, and any relevant editorial context."
+      "notes": "What claim this source supports, its limitations, and whether independently corroborated."
     }
   ]
 }
