@@ -1,0 +1,24 @@
+{
+  "channel_name": "Beyond The Stories",
+  "tagline": "Every Story Holds a Lesson.",
+  "language": "English",
+  "video_style": "Cinematic Documentary",
+  "narrator": {
+    "voice_description": "Deep male English narrator",
+    "language": "English"
+  },
+  "publish_mode": "MANUAL_REVIEW",
+  "content_policy": {
+    "primary_sources": ["Quran"],
+    "verify_hadith_authenticity": true,
+    "distinguish_quran_tafsir_and_reports": true,
+    "invented_prophetic_dialogue": false,
+    "depict_prophets": false
+  },
+  "first_story": {
+    "id": "YUSUF-001",
+    "title": "The Story of Prophet Yusuf (AS)",
+    "working_title": "From the Dream to the Palace",
+    "primary_reference": "Quran, Surah Yusuf (12:4-101)"
+  }
+}
