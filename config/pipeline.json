@@ -1,9 +1,10 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  "version": 4,
+  " version": 5,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
+  "provider_config": "config/providers.json",
   "workspace": "workspace",
   "visual_style": "2d_motion_graphics",
   "stages": {
@@ -46,21 +47,30 @@
     },
     "animation": {
       "enabled": false,
+      "provider": "Remotion",
+      "status": "selected_not_installed",
+      "api_calls_enabled": false,
       "output": "animation",
-      "provider": "not_configured",
       "types": ["2d_motion_graphics", "animated_diagrams", "kinetic_typography"]
     },
     "captions": {
       "enabled": false,
+      "provider": "AssemblyAI",
+      "status": "selected_not_connected",
+      "api_calls_enabled": false,
+      "budget_strategy": "FREE_FIRST",
       "output": "captions",
-      "provider": "not_configured",
+      "formats": ["srt", "vtt", "json"],
       "deliver_subtitle_file": true,
       "burn_in": false
     },
     "narration": {
       "enabled": false,
-      "output": "audio",
-      "provider": "not_configured"
+      "provider": "ElevenLabs",
+      "status": "selected_not_connected",
+      "api_calls_enabled": false,
+      "budget_strategy": "FREE_FIRST",
+      "output": "audio"
     },
     "visuals": {
       "enabled": false,
@@ -71,6 +81,13 @@
       "enabled": false,
       "output": "render"
     }
+  },
+  "execution_safety": {
+    "configuration_only": true,
+    "api_calls_enabled": false,
+    "require_explicit_user_approval_before_api_calls": true,
+    "require_provider_terms_review_before_commercial_use": true,
+    "never_log_secrets": true
   },
   "safety": {
     "require_human_source_approval": true,
