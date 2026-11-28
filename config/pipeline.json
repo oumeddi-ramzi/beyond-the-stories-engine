@@ -1,6 +1,6 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  "version": 1,
+  "version": 2,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
@@ -8,7 +8,15 @@
   "stages": {
     "research": {
       "enabled": true,
-      "requires_source_review": true
+      "requires_source_review": true,
+      "preferred_sources": [
+        "Official security advisories",
+        "Government cybersecurity agencies",
+        "Standards organizations",
+        "Vendor incident reports",
+        "Peer-reviewed research",
+        "Reputable investigative journalism"
+      ]
     },
     "script": {
       "enabled": true,
@@ -38,8 +46,12 @@
     "require_human_source_approval": true,
     "require_human_script_approval": true,
     "require_human_final_video_approval": true,
-    "depict_prophets": false,
-    "invented_prophetic_dialogue": false,
+    "defensive_educational_framing": true,
+    "no_actionable_unauthorized_intrusion": true,
+    "no_malware_deployment_instructions": true,
+    "no_credential_theft_instructions": true,
+    "no_evasion_or_persistence_guidance": true,
+    "protect_personal_and_confidential_data": true,
     "auto_publish": false
   }
 }
