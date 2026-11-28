@@ -1,6 +1,6 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  "version": 5,
+  "version": 6,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
@@ -48,7 +48,7 @@
     "animation": {
       "enabled": false,
       "provider": "Remotion",
-      "status": "selected_not_installed",
+      "status": "scaffolded_not_installed",
       "api_calls_enabled": false,
       "output": "animation",
       "types": ["2d_motion_graphics", "animated_diagrams", "kinetic_typography"]
