@@ -1,47 +1,71 @@
 #!/usr/bin/env python3
-"""Validate the channel configuration using only the Python standard library."""
+"""Validate the technology and cybersecurity channel configuration."""
 
 import json
 import sys
 from pathlib import Path
 
-CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "channel.json"
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = ROOT / "config" / "channel.json"
+PIPELINE_PATH = ROOT / "config" / "pipeline.json"
+
+
+def load_json(path: Path) -> dict:
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        raise ValueError(f"Configuration file not found: {path.relative_to(ROOT)}")
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"Invalid JSON in {path.relative_to(ROOT)} at line "
+            f"{error.lineno}, column {error.colno}: {error.msg}"
+        )
 
 
 def main() -> int:
     try:
-        with CONFIG_PATH.open("r", encoding="utf-8") as config_file:
-            config = json.load(config_file)
-    except FileNotFoundError:
-        print(f"ERROR: Configuration file not found: {CONFIG_PATH}")
-        return 1
-    except json.JSONDecodeError as error:
-        print(f"ERROR: Invalid JSON at line {error.lineno}, column {error.colno}: {error.msg}")
-        return 1
+        config = load_json(CONFIG_PATH)
+        pipeline = load_json(PIPELINE_PATH)
+        required = (
+            "channel_name", "channel_topic", "language",
+            "video_style", "publish_mode", "editorial_policy"
+        )
+        missing = [key for key in required if not config.get(key)]
+        if missing:
+            raise ValueError("Missing required channel keys: " + ", ".join(missing))
 
-    required = ("channel_name", "language", "video_style", "publish_mode")
-    missing = [key for key in required if not config.get(key)]
-    if missing:
-        print("ERROR: Missing required configuration keys: " + ", ".join(missing))
-        return 1
+        if config["channel_topic"] != "Technology & Cybersecurity":
+            raise ValueError("Channel topic must remain Technology & Cybersecurity.")
+        if config["publish_mode"] != "MANUAL_REVIEW":
+            raise ValueError("Publishing must remain MANUAL_REVIEW.")
+        if pipeline.get("publish_mode") != "MANUAL_REVIEW":
+            raise ValueError("Pipeline publishing must remain MANUAL_REVIEW.")
+        if pipeline.get("safety", {}).get("auto_publish") is not False:
+            raise ValueError("Automatic publishing must remain disabled.")
 
-    if config["publish_mode"] != "MANUAL_REVIEW":
-        print("ERROR: Publishing must remain MANUAL_REVIEW.")
-        return 1
+        policy = config["editorial_policy"]
+        required_policy = (
+            "prioritize_primary_sources",
+            "verify_technical_claims",
+            "distinguish_confirmed_facts_from_allegations",
+            "do_not_publish_unverified_breach_claims",
+            "do_not_expose_personal_or_confidential_data",
+            "do_not_provide_actionable_unauthorized_intrusion_guidance",
+            "do_not_provide_malware_deployment_or_credential_theft_instructions",
+        )
+        missing_policy = [key for key in required_policy if policy.get(key) is not True]
+        if missing_policy:
+            raise ValueError("Required editorial safeguards must be true: " + ", ".join(missing_policy))
 
-    policy = config.get("content_policy", {})
-    if policy.get("depict_prophets") is not False:
-        print("ERROR: Prophet depiction must remain disabled.")
+        print("Configuration is valid.")
+        print(f"Channel: {config['channel_name']}")
+        print(f"Topic: {config['channel_topic']}")
+        print(f"Publishing: {config['publish_mode']}")
+        return 0
+    except ValueError as error:
+        print(f"ERROR: {error}")
         return 1
-    if policy.get("invented_prophetic_dialogue") is not False:
-        print("ERROR: Invented prophetic dialogue must remain disabled.")
-        return 1
-
-    print("Configuration is valid.")
-    print(f"Channel: {config['channel_name']}")
-    print(f"Language: {config['language']}")
-    print(f"Publishing: {config['publish_mode']}")
-    return 0
 
 
 if __name__ == "__main__":
