@@ -4,7 +4,7 @@
 
 | Stage | Provider | Budget approach | Current state |
 |---|---|---|---|
-| 2D animation | Remotion | Open-source framework; rendering infrastructure may cost money | Selected, not installed |
+| 2D animation | Remotion | Framework; rendering infrastructure may cost money | Starter project scaffolded; dependencies not installed |
 | Narration | ElevenLabs | Free-first evaluation | Selected, not connected |
 | Captions | AssemblyAI | Free-first evaluation | Selected, not connected |
 
@@ -40,17 +40,26 @@ Before using generated output in a public or monetized video:
 
 Do not assume that a free trial or free tier permits commercial use. In particular, do not publish ElevenLabs free-plan output commercially unless the current terms explicitly allow it.
 
+## Implemented scaffold
+
+The `video/` directory contains a starter Remotion + React + TypeScript project
+and an original 2D networking explainer composition. This is source scaffolding
+only: dependencies have not been installed, the composition has not been
+rendered, and no cloud worker has been provisioned.
+
 ## Planned integration sequence
 
-1. Scaffold the Remotion project without calling external APIs.
-2. Add local sample compositions using synthetic, original assets.
-3. Add provider client adapters with disabled-by-default execution guards.
+1. Install and validate the Remotion workspace without invoking provider APIs.
+2. Improve reusable 2D scene components and caption layout.
+3. Add disabled-by-default ElevenLabs and AssemblyAI client adapters.
 4. Add explicit approval gates before any paid or free-tier API request.
-5. Test rendering locally with sample assets.
+5. Test local rendering with synthetic, original assets.
 6. Configure cloud rendering only after cost and runtime limits are approved.
 7. Enable narration and transcription separately, one provider at a time.
 8. Keep final export and YouTube publishing behind human approval.
 
 ## Current status
 
-This document and `config/providers.json` describe selections only. They do not connect accounts, validate credentials, call APIs, or start billable jobs.
+The provider selections and Remotion scaffold are committed. They do not
+connect accounts, validate credentials, call provider APIs, or start billable
+jobs.
