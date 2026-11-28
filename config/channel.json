@@ -1,16 +1,40 @@
 {
   "channel_name": "Beyond The Stories",
-  "tagline": "Every Story Holds a Lesson.",
-  "channel_topic": "Technology & Cybersecurity",
+  "tagline": "Technology Explained. Innovation Reviewed. Security Uncovered.",
+  "channel_topic": "Technology, Cybersecurity & Consumer Electronics",
   "content_pillars": [
-    "Cybersecurity incidents and digital investigations",
-    "How technology and digital systems work",
-    "Cyber threats explained from a defensive perspective",
-    "Privacy, digital safety, and practical protection",
-    "The history and future of technology"
+    "Animated technology explainers that simplify technical terms and concepts",
+    "Cybersecurity education, digital investigations, and defensive security",
+    "Hands-on and research-based reviews of consumer electronic devices",
+    "Technology documentaries covering products, companies, inventions, and major events"
   ],
+  "video_formats": [
+    "Animated Explainer",
+    "Cinematic Technology Documentary",
+    "Cybersecurity Breakdown",
+    "Consumer Electronics Review",
+    "Short-form Tech Facts"
+  ],
+  "visual_identity": {
+    "style": "Modern Cinematic Tech",
+    "animation": [
+      "2D motion graphics",
+      "3D product and hardware visualization",
+      "Animated diagrams and process flows",
+      "UI demonstrations using fictional or authorized interfaces",
+      "Kinetic typography"
+    ],
+    "captions": {
+      "enabled": true,
+      "language": "English",
+      "style": "Accurate synchronized captions with highlighted technical keywords",
+      "burn_in_by_default": false,
+      "deliver_subtitle_file": true
+    },
+    "aspect_ratios": ["16:9", "9:16"]
+  },
   "language": "English",
-  "video_style": "Cinematic Documentary",
+  "video_style": "Cinematic Documentary with Motion Graphics",
   "narrator": {
     "voice_description": "Deep male English narrator",
     "language": "English"
@@ -25,12 +49,17 @@
     "do_not_publish_unverified_breach_claims": true,
     "do_not_expose_personal_or_confidential_data": true,
     "do_not_provide_actionable_unauthorized_intrusion_guidance": true,
-    "do_not_provide_malware_deployment_or_credential_theft_instructions": true
+    "do_not_provide_malware_deployment_or_credential_theft_instructions": true,
+    "do_not_invent_product_test_results": true,
+    "distinguish_manufacturer_claims_from_independent_testing": true,
+    "disclose_sponsorships_affiliate_links_and_review_units": true,
+    "cite_product_specs_and_price_with_region_and_check_date": true
   },
   "first_story": {
     "id": "TECH-001",
-    "title": "First Technology & Cybersecurity Documentary",
+    "title": "First Technology Video",
     "working_title": "Topic to be selected",
-    "primary_reference": "To be selected after choosing the first episode topic"
+    "primary_reference": "Sources and product data to be selected for the first episode",
+    "format": "Animated Explainer or Product Review"
   }
 }
