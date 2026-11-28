@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANNEL_FILE = ROOT / "config" / "channel.json"
 PIPELINE_FILE = ROOT / "config" / "pipeline.json"
 PROMPT_FILE = ROOT / "prompts" / "story_script.md"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 
