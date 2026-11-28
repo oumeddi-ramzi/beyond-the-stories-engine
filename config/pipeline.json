@@ -1,0 +1,45 @@
+{
+  "pipeline_name": "Beyond The Stories Production Pipeline",
+  "version": 1,
+  "execution_mode": "MANUAL_TRIGGER",
+  "publish_mode": "MANUAL_REVIEW",
+  "story_input": "config/channel.json",
+  "workspace": "workspace",
+  "stages": {
+    "research": {
+      "enabled": true,
+      "requires_source_review": true
+    },
+    "script": {
+      "enabled": true,
+      "output": "script/story_script.md"
+    },
+    "scenes": {
+      "enabled": true,
+      "output": "scenes/scenes.json",
+      "aspect_ratio": "16:9"
+    },
+    "narration": {
+      "enabled": false,
+      "output": "audio",
+      "provider": "not_configured"
+    },
+    "visuals": {
+      "enabled": false,
+      "output": "visuals",
+      "provider": "not_configured"
+    },
+    "assembly": {
+      "enabled": false,
+      "output": "render"
+    }
+  },
+  "safety": {
+    "require_human_source_approval": true,
+    "require_human_script_approval": true,
+    "require_human_final_video_approval": true,
+    "depict_prophets": false,
+    "invented_prophetic_dialogue": false,
+    "auto_publish": false
+  }
+}
