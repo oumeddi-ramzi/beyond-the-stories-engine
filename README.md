@@ -1,81 +1,75 @@
 # Beyond The Stories
 
-**Every Story Holds a Lesson.**
+**Technology Explained. Innovation Reviewed. Security Uncovered.**
 
-A cloud-first, review-controlled production engine for cinematic documentaries
-about technology and cybersecurity.
+A cloud-first, review-controlled production engine for technology,
+cybersecurity, animated explainers, and consumer electronics reviews.
 
 ## Channel identity
 
-- **Topic:** Technology & Cybersecurity
+- **Topic:** Technology, Cybersecurity & Consumer Electronics
 - **Language:** English
-- **Format:** Cinematic Documentary
-- **Narration direction:** Deep male English narrator
+- **Formats:** Animated Explainers, Cinematic Documentaries,
+  Cybersecurity Breakdowns, Consumer Electronics Reviews, Short-form Tech Facts
+- **Narration:** Deep male English narrator
+- **Visuals:** Motion graphics, animated diagrams, 3D product visualization,
+  cinematic footage, and kinetic typography
+- **Captions:** Synchronized English captions, highlighted technical terms,
+  and subtitle-file delivery
 - **Publishing:** Manual review only
 
 ## Content pillars
 
-- Cybersecurity incidents and digital investigations
-- How technology and digital systems work
-- Cyber threats explained from a defensive perspective
-- Privacy, digital safety, and practical protection
-- The history and future of technology
+1. Animated explanations of technology terms and concepts.
+2. Cybersecurity education, digital investigations, and defensive security.
+3. Research-based reviews of phones, computers, components, displays,
+   accessories, and other consumer electronics.
+4. Technology documentaries about products, companies, inventions, and events.
 
-## Editorial and safety principles
+## Product review integrity
 
-- Prefer primary technical reports, official advisories, standards bodies,
-  vendor incident reports, peer-reviewed research, and reputable journalism.
+- Identify the exact model, variant, market, and review date.
+- Separate manufacturer specifications from independent measurements.
+- Never invent hands-on tests, benchmark scores, battery life, camera results,
+  or personal experience.
+- Label specification-based analysis when no physical test was performed.
+- Disclose review units, sponsorships, gifts, and affiliate links.
+- Date and localize prices.
+
+## Editorial and cybersecurity safety
+
+- Prefer primary sources, official advisories, standards bodies, manufacturer
+  documentation, independent labs, peer-reviewed research, and reputable
+  journalism.
 - Verify technical claims and distinguish confirmed facts from allegations.
-- Do not invent incidents, quotations, statistics, attribution, or technical details.
 - Keep cybersecurity coverage educational and defensive.
 - Do not provide actionable unauthorized intrusion, credential theft, malware
   deployment, stealth, persistence, or evasion instructions.
 - Never expose personal data, credentials, private keys, or confidential material.
-- Require human review of sources, scripts, and final videos.
+- Require human review of sources, scripts, captions, visuals, and final videos.
 - No automatic publishing.
 
-## First episode
+## Production pipeline
 
-The first Technology & Cybersecurity episode topic is not selected yet.
+Research → Script → Scene breakdown → Animation/visuals → Narration →
+Captions → Assembly → Human review.
 
-## Repository structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── validate.yml
-├── config/
-│   ├── channel.json
-│   └── pipeline.json
-├── pipeline/
-├── prompts/
-├── scripts/
-├── templates/
-└── workspace/ (generated locally; ignored by Git)
-```
+Animation, narration, captions, and video assembly are configured as planned
+stages; providers still need to be selected and tested.
 
 ## Validate locally
 
-Requires Python 3. Run:
+Requires Python 3:
 
 ```bash
 python scripts/check_config.py
 ```
 
-The GitHub Actions workflow runs this validation on pushes and pull requests
-to `main`, and can also be started manually.
+The GitHub Actions workflow runs validation on pushes and pull requests.
 
 ## Secrets and publishing
 
 - Never commit API keys, passwords, OAuth tokens, or `.env` files.
-- Generated media and temporary files belong outside version control.
+- Generated media and temporary files belong in the ignored `workspace/`.
 - No automatic YouTube upload or publishing is configured.
 - Human approval remains required before publication.
-
-## Current status
-
-The channel identity and editorial prompts are configured for Technology &
-Cybersecurity. The script-generation pipeline is being developed in stages.
-Research, source approval, narration, visuals, assembly, and final review remain
-separate stages with human approval gates.
