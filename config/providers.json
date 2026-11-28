@@ -1,0 +1,47 @@
+{
+  "mode": "CONFIGURATION_ONLY",
+  "default_budget_strategy": "FREE_FIRST",
+  "api_calls_enabled": false,
+  "require_explicit_user_approval_before_api_calls": true,
+  "providers": {
+    "animation": {
+      "name": "Remotion",
+      "selected": true,
+      "status": "SELECTED_NOT_INSTALLED",
+      "enabled": false,
+      "execution": "Cloud rendering worker planned",
+      "commercial_use": "Review current Remotion license and deployment terms before production"
+    },
+    "narration": {
+      "name": "ElevenLabs",
+      "selected": true,
+      "status": "SELECTED_NOT_CONNECTED",
+      "enabled": false,
+      "api_calls_enabled": false,
+      "budget_strategy": "FREE_FIRST",
+      "secret_name": "ELEVENLABS_API_KEY",
+      "commercial_use": "Do not use free-tier generated audio commercially unless current plan terms explicitly permit it; verify before publication"
+    },
+    "captions": {
+      "name": "AssemblyAI",
+      "selected": true,
+      "status": "SELECTED_NOT_CONNECTED",
+      "enabled": false,
+      "api_calls_enabled": false,
+      "budget_strategy": "FREE_FIRST",
+      "secret_name": "ASSEMBLYAI_API_KEY",
+      "output_formats": ["srt", "vtt", "json"],
+      "commercial_use": "Verify current plan terms and data handling before production"
+    }
+  },
+  "rendering": {
+    "provider": "Remotion",
+    "status": "NOT_CONFIGURED",
+    "enabled": false,
+    "cloud_worker_required": true
+  },
+  "publishing": {
+    "mode": "MANUAL_REVIEW",
+    "auto_publish": false
+  }
+}
