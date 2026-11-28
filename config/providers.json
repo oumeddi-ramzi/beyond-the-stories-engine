@@ -7,9 +7,9 @@
     "animation": {
       "name": "Remotion",
       "selected": true,
-      "status": "SELECTED_NOT_INSTALLED",
+      "status": "SCAFFOLDED_NOT_INSTALLED",
       "enabled": false,
-      "execution": "Cloud rendering worker planned",
+      "execution": "Remotion project scaffold committed; dependencies not installed; cloud rendering worker not provisioned",
       "commercial_use": "Review current Remotion license and deployment terms before production"
     },
     "narration": {
