@@ -56,7 +56,7 @@ The explicit opt-in above is required only after you have reviewed and accepted
 the Free Tier data-use terms. No request is made if the opt-in is absent.
 
 You may select a model supported by your Gemini API project with
-`GEMINI_MODEL` or `--model`. The default is `gemini-2.5-flash`; model
+`GEMINI_MODEL` or `--model`. The default is `gemini-3.8-flash`; model
 availability can vary by project and may change.
 
 ## Output
