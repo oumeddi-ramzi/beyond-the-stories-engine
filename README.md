@@ -27,7 +27,7 @@ See [Provider Integration Setup](docs/PROVIDER_SETUP.md).
 
 | Stage | Selected provider | Current state |
 |---|---|---|
-| 2D animation | Remotion | Selected; project scaffold pending |
+| 2D animation | Remotion | Project scaffold committed; dependencies not installed |
 | Narration | ElevenLabs | Selected; not connected |
 | Captions | AssemblyAI | Selected; not connected |
 
@@ -95,8 +95,10 @@ must not be assumed to be commercially licensed.
 Research → Script → Scene breakdown → 2D animation/visuals → Narration →
 Captions → Assembly → Human review.
 
-Provider selections are recorded, but integrations remain disabled until
-separately authorized and configured.
+The Remotion starter composition is in `video/`. Its dependencies have not
+been installed and no render has been run. ElevenLabs and AssemblyAI remain
+unconnected. Provider selections are recorded, but integrations remain
+disabled until separately authorized and configured.
 
 ## Validate locally
 
@@ -106,7 +108,11 @@ Requires Python 3:
 python scripts/check_config.py
 ```
 
-The GitHub Actions workflow runs validation on pushes and pull requests.
+For the Remotion workspace, see `video/package.json`. Dependency installation
+and rendering have not yet been performed.
+
+The GitHub Actions workflow runs configuration validation on pushes and pull
+requests.
 
 ## Secrets and publishing
 
