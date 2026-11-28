@@ -1,10 +1,11 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  "version": 3,
+  "version": 4,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
   "workspace": "workspace",
+  "visual_style": "2d_motion_graphics",
   "stages": {
     "research": {
       "enabled": true,
@@ -28,13 +29,26 @@
       "output": "scenes/scenes.json",
       "aspect_ratio": "16:9",
       "include_animation_direction": true,
-      "include_on_screen_text": true
+      "include_on_screen_text": true,
+      "visual_style": "2d_motion_graphics",
+      "preferred_visual_elements": [
+        "animated_shapes_and_geometric_compositions",
+        "arrows_and_connectors",
+        "technical_diagrams",
+        "process_flows",
+        "charts_and_timelines",
+        "kinetic_typography",
+        "layered_2d_device_illustrations"
+      ],
+      "allow_real_product_footage": true,
+      "require_product_visual_source": true,
+      "avoid_3d_animation_by_default": true
     },
     "animation": {
       "enabled": false,
       "output": "animation",
       "provider": "not_configured",
-      "types": ["2d_motion_graphics", "3d_product_visualization", "animated_diagrams"]
+      "types": ["2d_motion_graphics", "animated_diagrams", "kinetic_typography"]
     },
     "captions": {
       "enabled": false,
