@@ -21,6 +21,33 @@ cybersecurity, animated explainers, and consumer electronics reviews.
   and subtitle-file delivery
 - **Publishing:** Manual review only
 
+## Selected production providers
+
+See [Provider Integration Setup](docs/PROVIDER_SETUP.md).
+
+| Stage | Selected provider | Current state |
+|---|---|---|
+| 2D animation | Remotion | Selected; project scaffold pending |
+| Narration | ElevenLabs | Selected; not connected |
+| Captions | AssemblyAI | Selected; not connected |
+
+The budget strategy is **free-first**. Free tiers, trials, commercial rights,
+usage limits, and data handling must be checked before use. Free-tier output
+must not be assumed to be commercially licensed.
+
+## API and cost safety
+
+- Provider configuration is stored in `config/providers.json`.
+- All provider stages are disabled by default.
+- API calls are explicitly disabled; no provider requests should be made.
+- Explicit user approval is required before any API call or consumption of
+  free-tier credits.
+- Never commit API keys, passwords, OAuth tokens, or `.env` files.
+- Configure secrets only in GitHub repository secrets when integration is
+  explicitly approved.
+- Never print secrets in logs.
+- No automatic publishing; human approval is mandatory.
+
 ## Content pillars
 
 1. Animated explanations of technology terms and concepts.
@@ -68,8 +95,8 @@ cybersecurity, animated explainers, and consumer electronics reviews.
 Research → Script → Scene breakdown → 2D animation/visuals → Narration →
 Captions → Assembly → Human review.
 
-Animation, narration, captions, and video assembly are configured as planned
-stages; providers still need to be selected and tested.
+Provider selections are recorded, but integrations remain disabled until
+separately authorized and configured.
 
 ## Validate locally
 
@@ -83,7 +110,6 @@ The GitHub Actions workflow runs validation on pushes and pull requests.
 
 ## Secrets and publishing
 
-- Never commit API keys, passwords, OAuth tokens, or `.env` files.
 - Generated media and temporary files belong in the ignored `workspace/`.
 - No automatic YouTube upload or publishing is configured.
 - Human approval remains required before publication.
