@@ -1,6 +1,6 @@
 {
   "pipeline_name": "Beyond The Stories Production Pipeline",
-  "version": 2,
+  "version": 3,
   "execution_mode": "MANUAL_TRIGGER",
   "publish_mode": "MANUAL_REVIEW",
   "story_input": "config/channel.json",
@@ -13,9 +13,10 @@
         "Official security advisories",
         "Government cybersecurity agencies",
         "Standards organizations",
-        "Vendor incident reports",
+        "Manufacturer product specification pages",
+        "Independent laboratory and benchmark results",
         "Peer-reviewed research",
-        "Reputable investigative journalism"
+        "Reputable technology journalism"
       ]
     },
     "script": {
@@ -25,7 +26,22 @@
     "scenes": {
       "enabled": true,
       "output": "scenes/scenes.json",
-      "aspect_ratio": "16:9"
+      "aspect_ratio": "16:9",
+      "include_animation_direction": true,
+      "include_on_screen_text": true
+    },
+    "animation": {
+      "enabled": false,
+      "output": "animation",
+      "provider": "not_configured",
+      "types": ["2d_motion_graphics", "3d_product_visualization", "animated_diagrams"]
+    },
+    "captions": {
+      "enabled": false,
+      "output": "captions",
+      "provider": "not_configured",
+      "deliver_subtitle_file": true,
+      "burn_in": false
     },
     "narration": {
       "enabled": false,
@@ -52,6 +68,8 @@
     "no_credential_theft_instructions": true,
     "no_evasion_or_persistence_guidance": true,
     "protect_personal_and_confidential_data": true,
+    "no_fabricated_product_test_results": true,
+    "disclose_sponsorships_and_affiliate_links": true,
     "auto_publish": false
   }
 }
